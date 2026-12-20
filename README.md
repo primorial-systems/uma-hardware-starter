@@ -1,6 +1,7 @@
 # `uma-hardware-starter` — Open Benchtop Starter Kit for Primorial `UMA` Computational Surfaces
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
+[![Lean 4 Verified](https://img.shields.io/badge/Lean_4_Proofs-primorial--lean-purple.svg)](https://github.com/primorial-systems/primorial-lean)
 
 Build a real **25-node (`5×5`) physical elliptic computational surface** in a single evening using a home 3D printer, 40 standard `1.0 kΩ` resistors, and an `ESP32-WROOM-32` DevKit—and program it directly from Python using the [**`surfaceos`** (`primorial`)](https://github.com/primorial-systems/surfaceos) Write-Once SDK or our zero-install Chrome WebSerial Live Console.
 
@@ -21,6 +22,8 @@ ctx = pri.ExecutionContext(backend="hardware:usb")
 dtn = pri.DtNSchurLayer2D(n_grid=5, p_ports=12, context=ctx)
 print("Effective Resistance E01 <-> E07:", dtn.kron_effective_resistance(0, 6))
 ```
+
+Machine-checked **Lean 4 + Mathlib4** proofs of Kirchhoff bond-disorder positive-semidefiniteness, exact Dirichlet-to-Neumann (`Λ_σ`) Schur elimination, Tellegen boundary-to-bulk energy balance, and open/closed-box First-Law passivity ($\mathrm{COP}_{\mathrm{total}} < 1$) are publicly available in [**`primorial-systems/primorial-lean`**](https://github.com/primorial-systems/primorial-lean).
 
 ## Commercial Multi-Regime Hardware (`UMA-169` Workstation)
 
